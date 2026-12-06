@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Projects Showcase</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="header-content">
+        <p class="eyebrow">HTML • CSS • JAVASCRIPT</p>
+        <h1>Web Projects Showcase</h1>
+        <p class="subtitle">A curated index of all front-end projects in this repository.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="project-section">
+        <div class="project-controls">
+          <label class="project-search" for="project-search">
+            <span>Search projects</span>
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Search by name or technology"
+              autocomplete="off"
+            />
+          </label>
+          <div class="technology-filter">
+            <span class="control-label">Filter by technology</span>
+            <div
+              id="technology-filters"
+              class="technology-filters"
+              role="group"
+              aria-label="Filter projects by technology"
+            ></div>
+          </div>
+        </div>
+        <p id="project-count" class="project-count" role="status" aria-live="polite"></p>
+        <div id="project-grid" class="project-grid"></div>
+        <p id="project-empty" class="empty-state" hidden></p>
+      </section>
+    </main>
+
+    <script src="projects-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

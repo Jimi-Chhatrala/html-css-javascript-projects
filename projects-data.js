@@ -8,7 +8,10 @@ window.projects = [
       "CSS",
       "JavaScript"
     ],
-    "previewImages": []
+    "previewImages": [
+      "1-to-do-list-application/images/preview_image/1 To Do List Preview Image.png",
+      "1-to-do-list-application/images/preview_image/2 To Do List Preview Image.png"
+    ]
   },
   {
     "name": "Notes Taking Application",

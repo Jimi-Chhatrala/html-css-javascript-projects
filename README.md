@@ -22,4 +22,3 @@ Each card links directly to its project page.
 
 - 1-to-do-list-application
 - 2-notes-taking-application
-

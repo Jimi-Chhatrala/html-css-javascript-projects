@@ -23,5 +23,16 @@ window.projects = [
       "JavaScript"
     ],
     "previewImages": []
+  },
+  {
+    "name": "Password Strength Checker",
+    "folder": "4-password-strength-checker",
+    "description": "Project built with HTML, CSS, and JavaScript.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "previewImages": []
   }
 ];

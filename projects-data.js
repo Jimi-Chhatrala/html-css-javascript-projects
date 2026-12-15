@@ -22,7 +22,10 @@ window.projects = [
       "CSS",
       "JavaScript"
     ],
-    "previewImages": []
+    "previewImages": [
+      "2-notes-taking-application/images/preview_image/1 Note Taking App Preview Image.png",
+      "2-notes-taking-application/images/preview_image/2 Note Taking App Preview Image.png"
+    ]
   },
   {
     "name": "Password Strength Checker",

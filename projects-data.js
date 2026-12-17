@@ -36,6 +36,10 @@ window.projects = [
       "CSS",
       "JavaScript"
     ],
-    "previewImages": []
+    "previewImages": [
+      "4-password-strength-checker/images/preview_image/1 Password Strength Checker Preview Image.png",
+      "4-password-strength-checker/images/preview_image/2 Password Strength Checker Preview Image.png",
+      "4-password-strength-checker/images/preview_image/3 Password Strength Checker Preview Image.png"
+    ]
   }
 ];

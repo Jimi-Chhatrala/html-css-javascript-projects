@@ -23,3 +23,4 @@ Each card links directly to its project page.
 - 1-to-do-list-application
 - 2-notes-taking-application
 - 4-password-strength-checker
+- 5-random-password-generator

@@ -41,5 +41,16 @@ window.projects = [
       "4-password-strength-checker/images/preview_image/2 Password Strength Checker Preview Image.png",
       "4-password-strength-checker/images/preview_image/3 Password Strength Checker Preview Image.png"
     ]
+  },
+  {
+    "name": "Random Password Generator",
+    "folder": "5-random-password-generator",
+    "description": "Project built with HTML, CSS, and JavaScript.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "previewImages": []
   }
 ];

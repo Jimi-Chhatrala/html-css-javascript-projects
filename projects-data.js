@@ -28,6 +28,17 @@ window.projects = [
     ]
   },
   {
+    "name": "Quiz App",
+    "folder": "3-quiz-app",
+    "description": "Project built with HTML, CSS, and JavaScript.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "previewImages": []
+  },
+  {
     "name": "Password Strength Checker",
     "folder": "4-password-strength-checker",
     "description": "Project built with HTML, CSS, and JavaScript.",
@@ -45,6 +56,20 @@ window.projects = [
   {
     "name": "Random Password Generator",
     "folder": "5-random-password-generator",
+    "description": "Project built with HTML, CSS, and JavaScript.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "previewImages": [
+      "5-random-password-generator/images/preview_image/1 Random Password Generator Preview Image.png",
+      "5-random-password-generator/images/preview_image/2 Random Password Generator Preview Image.png"
+    ]
+  },
+  {
+    "name": "Expanding Cards",
+    "folder": "6-expanding-cards",
     "description": "Project built with HTML, CSS, and JavaScript.",
     "tags": [
       "HTML",

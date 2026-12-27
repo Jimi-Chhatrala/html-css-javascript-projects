@@ -74,6 +74,15 @@
   animation: spin 2s linear infinite;
 }
 
+#loadError {
+  text-align: center;
+}
+
+#loadError p {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
 @keyframes spin {
   0% {
     transform: rotate(0deg);

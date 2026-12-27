@@ -4,6 +4,9 @@ const progressText = document.getElementById('progressText');
 const scoreText = document.getElementById('score');
 const progressBarFull = document.getElementById('progressBarFull');
 const loader = document.getElementById('loader');
+const loadError = document.getElementById('loadError');
+const loadErrorMessage = document.getElementById('loadErrorMessage');
+const retryButton = document.getElementById('retryButton');
 const game = document.getElementById('game');
 
 let currentQuestion = {};
@@ -14,35 +17,66 @@ let availableQuestions = [];
 
 let questions = [];
 
-fetch('https://opentdb.com/api.php?amount=10&category=9&difficulty=easy&type=multiple')
-  .then((res) => {
-    return res.json();
-  })
-  .then((loadedQuestions) => {
-    questions = loadedQuestions.results.map((loadedQuestion) => {
-      const formattedQuestion = {
-        question: loadedQuestion.question,
-      };
-
-      const answerChoices = [...loadedQuestion.incorrect_answers];
-      formattedQuestion.answer = Math.floor(Math.random() * 3) + 1;
-      answerChoices.splice(formattedQuestion.answer - 1, 0, loadedQuestion.correct_answer);
-
-      answerChoices.forEach((choice, index) => {
-        formattedQuestion['choice' + (index + 1)] = choice;
-      });
-
-      return formattedQuestion;
-    });
-    startGame();
-  })
-  .catch((err) => {
-    console.error(err);
-  });
-
-// CONSTANTS
 const CORRECT_BONUS = 10;
 const MAX_QUESTIONS = 3;
+const QUESTIONS_URL =
+  'https://opentdb.com/api.php?amount=10&category=9&difficulty=easy&type=multiple';
+
+const loadQuestions = () => {
+  loader.classList.remove('hidden');
+  loadError.classList.add('hidden');
+  game.classList.add('hidden');
+
+  fetch(QUESTIONS_URL)
+    .then((res) => {
+      if (!res.ok) {
+        throw new Error(`Question request failed with status ${res.status}`);
+      }
+      return res.json();
+    })
+    .then((loadedQuestions) => {
+      if (
+        loadedQuestions.response_code !== 0 ||
+        !Array.isArray(loadedQuestions.results) ||
+        loadedQuestions.results.length < MAX_QUESTIONS
+      ) {
+        throw new Error('Question service returned an invalid response');
+      }
+
+      questions = loadedQuestions.results.map((loadedQuestion) => {
+        if (
+          !Array.isArray(loadedQuestion.incorrect_answers) ||
+          loadedQuestion.incorrect_answers.length !== 3
+        ) {
+          throw new Error('Question service returned an invalid question');
+        }
+
+        const formattedQuestion = {
+          question: loadedQuestion.question,
+        };
+
+        const answerChoices = [...loadedQuestion.incorrect_answers];
+        formattedQuestion.answer = Math.floor(Math.random() * 4) + 1;
+        answerChoices.splice(formattedQuestion.answer - 1, 0, loadedQuestion.correct_answer);
+
+        answerChoices.forEach((choice, index) => {
+          formattedQuestion['choice' + (index + 1)] = choice;
+        });
+
+        return formattedQuestion;
+      });
+      startGame();
+    })
+    .catch((err) => {
+      console.error('Unable to load quiz questions:', err);
+      loader.classList.add('hidden');
+      loadErrorMessage.innerText = 'Could not load questions. Check your connection and try again.';
+      loadError.classList.remove('hidden');
+    });
+};
+
+retryButton.addEventListener('click', loadQuestions);
+loadQuestions();
 
 startGame = () => {
   questionCounter = 0;
@@ -67,11 +101,11 @@ getNewQuestion = () => {
 
   const questionIndex = Math.floor(Math.random() * availableQuestions.length);
   currentQuestion = availableQuestions[questionIndex];
-  question.innerText = currentQuestion.question;
+  question.innerHTML = currentQuestion.question;
 
   choices.forEach((choice) => {
     const number = choice.dataset['number'];
-    choice.innerText = currentQuestion['choice' + number];
+    choice.innerHTML = currentQuestion['choice' + number];
   });
 
   availableQuestions.splice(questionIndex, 1);

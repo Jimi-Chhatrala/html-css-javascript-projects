@@ -10,7 +10,12 @@
   </head>
   <body>
     <div class="container">
-      <div id="game" class="justify-center flex-column">
+      <div id="loader"></div>
+      <div id="loadError" class="flex-column flex-center hidden" role="alert">
+        <p id="loadErrorMessage"></p>
+        <button id="retryButton" class="btn" type="button">Try again</button>
+      </div>
+      <div id="game" class="justify-center flex-column hidden">
         <div id="hud">
           <div id="hud-item">
             <p id="progressText" class="hud-prefix">Question</p>

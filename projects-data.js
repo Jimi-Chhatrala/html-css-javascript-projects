@@ -76,6 +76,9 @@ window.projects = [
       "CSS",
       "JavaScript"
     ],
-    "previewImages": []
+    "previewImages": [
+      "6-expanding-cards/images/preview_image/1 Expanding Cards Preview Image.png",
+      "6-expanding-cards/images/preview_image/2 Expanding Cards Preview Image.png"
+    ]
   }
 ];

@@ -26,3 +26,4 @@ Each card links directly to its project page.
 - 4-password-strength-checker
 - 5-random-password-generator
 - 6-expanding-cards
+- 7-age-calculator
